@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Loving Homes · فندق الكلاب الفاخر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            color: #2e2a28;
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        /* الوضع الليلي */
+        body.night-mode {
+            background-color: #1e1c1a;
+            color: #eae3db;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background-color: #ffffffdd;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0d5b0;
+        }
+
+        body.night-mode .navbar {
+            background-color: #2b2722dd;
+            border-bottom-color: #94734e;
+        }
+
+        .nav-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #b45f2b;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #b45f2b;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo span {
+            color: #7b4a2c;
+            font-weight: 300;
+        }
+
+        body.night-mode .logo {
+            color: #f0b27a;
+        }
+
+        body.night-mode .logo span {
+            color: #ca9e7c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            font-size: 1.15rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3f3a35;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 6px;
+            cursor: pointer;
+        }
+
+        body.night-mode .nav-links a {
+            color: #ebdbcc;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b97c4b;
+        }
+
+        /* زر الوضع ليلي */
+        .night-toggle {
+            background: #efe3d6;
+            border: none;
+            border-radius: 40px;
+            padding: 9px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #3f2f22;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: 0.2s;
+        }
+
+        body.night-mode .night-toggle {
+            background: #5d4b38;
+            color: #f7e5d4;
+        }
+
+        .night-toggle:hover {
+            background: #cfbcaa;
+        }
+
+        /* أقسام الصفحة الرئيسية */
+        .home-section {
+            display: flex;
+            align-items: center;
+            gap: 55px;
+            margin: 100px 0;
+            flex-wrap: wrap;
+        }
+
+        .home-image {
+            flex: 1 1 320px;
+        }
+
+        .home-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 45px 15px 45px 15px;
+            box-shadow: 0 28px 38px -14px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+
+        .home-text {
+            flex: 1 1 340px;
+            background: rgba(243, 231, 214, 0.55);
+            padding: 45px;
+            border-radius: 45px;
+            font-size: 1.25rem;
+            backdrop-filter: blur(2px);
+        }
+
+        body.night-mode .home-text {
+            background: #2d2828a0;
+        }
+
+        .home-text h2 {
+            font-size: 2.7rem;
+            color: #9d5e34;
+            margin-bottom: 25px;
+            border-right: 8px solid #c28a5c;
+            padding-right: 20px;
+        }
+
+        body.night-mode .home-text h2 {
+            color: #f1b78c;
+            border-right-color: #b27a50;
+        }
+
+        .home-text p {
+            margin-bottom: 22px;
+            font-size: 1.2rem;
+        }
+
+        .reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* الصفحات */
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fade 0.3s forwards;
+        }
+
+        .active-page {
+            display: block;
+            opacity: 1;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            margin: 50px 0 35px;
+            border-right: 15px solid #c28a5c;
+            padding-right: 25px;
+            color: #6d4c32;
+        }
+
+        body.night-mode .page-title {
+            color: #e5c6a8;
+            border-right-color: #b27a50;
+        }
+
+        /* صفحة الخدمات */
+        .services-gallery {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            flex: 1 1 280px;
+            background: #fffbf5;
+            border-radius: 55px 18px 55px 18px;
+            padding: 28px 18px 22px;
+            box-shadow: 0 20px 30px #e6d8c9;
+            text-align: center;
+        }
+
+        body.night-mode .service-card {
+            background: #322c26;
+            box-shadow: 0 20px 30px #1f1b17;
+        }
+
+        .service-card img {
+            width: 100%;
+            border-radius: 45px 12px 45px 12px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .service-card p {
+            margin: 20px 0 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #b45f2b;
+        }
+
+        .service-card .desc {
+            font-size: 1.1rem;
+            color: #5f4c3b;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        body.night-mode .service-card .desc {
+            color: #cfbcab;
+        }
+
+        /* باقات + أزرار شراء */
+        .packages {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 80px 0 40px;
+        }
+
+        .package {
+            background: #f5ede1;
+            border-radius: 55px 15px 55px 15px;
+            padding: 35px 22px 28px;
+            flex: 1 1 260px;
+            border: 2px solid #e7cbb2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.night-mode .package {
+            background: #352f28;
+            border-color: #8b6f53;
+        }
+
+        .package h3 {
+            font-size: 2.3rem;
+            color: #b45e2b;
+            margin-bottom: 25px;
+        }
+
+        body.night-mode .package h3 {
+            color: #f8bc84;
+        }
+
+        .package ul {
+            list-style-type: none;
+            text-align: right;
+            margin-bottom: 28px;
+            flex-grow: 1;
+        }
+
+        .package li {
+            margin: 14px 0;
+            font-size: 1.2rem;
+            border-bottom: 1px dashed #cfa776;
+            padding-bottom: 8px;
+        }
+
+        .buy-btn {
+            background-color: #b87b4d;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 0;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #6d4c32;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        body.night-mode .buy-btn {
+            background-color: #aa7b55;
+            box-shadow: 0 6px 0 #4f3a28;
+            color: #1f140e;
+        }
+
+        .buy-btn:hover {
+            background-color: #9f673d;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #5d3f2a;
+        }
+
+        /* صفحة معلومات عنا */
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+
+        .about-text {
+            flex: 2 1 360px;
+            font-size: 1.3rem;
+            background: #f2e6d9;
+            padding: 55px;
+            border-radius: 75px 18px 75px 18px;
+        }
+
+        body.night-mode .about-text {
+            background: #2b251f;
+        }
+
+        .about-text p {
+            margin-bottom: 30px;
+        }
+
+        .about-image {
+            flex: 1 1 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 75px 15px 75px 15px;
+            box-shadow: -25px 25px 0 #cfa271;
+        }
+
+        body.night-mode .about-image img {
+            box-shadow: -25px 25px 0 #6a4d31;
+        }
+
+        /* معرض الصور */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+            margin: 50px 0;
+        }
+
+        .gallery-item {
+            background: #e6d7c4;
+            border-radius: 50px 12px 50px 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -8px #b2967a;
+            transition: transform 0.25s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        body.night-mode .gallery-item {
+            background: #4a3f35;
+            box-shadow: 0 20px 25px -8px #1d1712;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item p {
+            text-align: center;
+            padding: 18px 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        /* صفحة اتصل بنا */
+        .contact-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 55px;
+            background: #f9efdf;
+            border-radius: 95px 18px 95px 18px;
+            padding: 60px 50px;
+            margin: 45px 0;
+            align-items: center;
+        }
+
+        body.night-mode .contact-section {
+            background: #332d25;
+        }
+
+        .contact-info {
+            flex: 1 1 320px;
+        }
+
+        .contact-info h3 {
+            font-size: 2.5rem;
+            color: #b45f2b;
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            margin: 22px 0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: #855e3f;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .contact-logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid #b87b4d;
+        }
+
+        body.night-mode .contact-logo {
+            color: #ebbc90;
+        }
+
+        .contact-logo small {
+            font-size: 2rem;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .social-icons span {
+            background: #d6b798;
+            border-radius: 50%;
+            width: 68px;
+            height: 68px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            color: #3d2d1d;
+        }
+
+        body.night-mode .social-icons span {
+            background: #8b6f55;
+            color: #221b14;
+        }
+
+        @media (max-width: 700px) {
+            .nav-flex {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .home-text h2 {
+                font-size: 2.3rem;
+            }
+
+            .page-title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<body>
+    <div class="navbar">
+        <div class="container nav-flex">
+            <div class="logo" id="logoHome">
+                <img class="logo-icon" src="صور/شعار.jpg" alt="شعار فندق كلاب">
+                Loving <span>Homes</span>
+            </div>
+            <div class="nav-links">
+                <a data-page="home">صفحه رئيسيه</a>
+                <a data-page="services">خدماتنا</a>
+                <a data-page="about">معلومات عنا</a>
+                <a data-page="gallery">معرض</a>
+                <a data-page="contact">اتصل بنا</a>
+            </div>
+            <button class="night-toggle" id="nightModeBtn">🌙 ليلي</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- الصفحة الرئيسية: كل صورة تعكس النص بدقة -->
+        <div id="home" class="page active-page">
+            <div class="home-section">
+                <!-- صورة كلب نائم في جناح فاخر -->
+                <div class="home-image"><img src="صور/كلب نائم في جناح فاخر.jpg" alt="كلب نائم في جناح فاخر"></div>
+                <div class="home-text">
+                    <h2>🐶 أجنحة فاخرة للكلاب</h2>
+                    <p>غرف مكيفة ومريحة بأسرة طبية. كلبكم يسترخي بعد يوم من المرح. نوفر كاميرات لمشاهدة كلبك مباشرة من
+                        هاتفك.</p>
+                </div>
+            </div>
+            <div class="home-section reverse">
+                <!-- صورة كلب يلعب في حديقة عشب خضراء واسعة -->
+                <div class="home-image"><img src="صور/كلب يلعب في حديقه عشب اخظر.jpg" alt="كلب يلعب في حديقة عشب اخضر">
+                </div>
+                <div class="home-text">
+                    <h2>🌳 حديقة لعب واسعة</h2>
+                    <p>مساحة عشب خضراء مسيجة بالكامل. الكلاب تلهو وتجري بحرية تحت إشراف مدربين. نضمن لكلبك ساعات من
+                        المرح والتفاعل.</p>
+                </div>
+            </div>
+            <div class="home-section">
+                <!-- صورة كلب يتدرب مع مدرب في الحديقة -->
+                <div class="home-image"><img src="صور/كلب يتدرب مع مدرب.jpg" alt="كلب يتدرب مع مدرب"></div>
+                <div class="home-text">
+                    <h2>🎓 تدريب يومي وترفيه</h2>
+                    <p>جلسات تدريب فردية (طاعة، سلوك) مع مدربين محترفين. كلبكم سيتعلم مهارات جديدة ويحفز ذهنه.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة خدماتنا: صور مطابقة -->
+        <div id="services" class="page">
+            <h2 class="page-title">خدمات فندق الكلاب</h2>
+            <div class="services-gallery">
+                <div class="service-card">
+                    <!-- صورة كلب يأكل -->
+                    <img src="صور/كلب ياكل طعام صحيا.jpg" alt="كلب يأكل طعاماً صحياً">
+                    <p>🍽️ مطعم فندق الكلاب</p>
+                    <div class="desc">وجبات طازجة محضرة تحت إشراف أخصائي تغذية. لحوم وخضروات تناسب كل سلالة.</div>
+                </div>
+                <div class="service-card">
+                    <!-- صورة كلب يستحم (سبا) -->
+                    <img src="صور/كلب يستحم.jpg" alt="كلب يستحم في سبا">
+                    <p>🧼 سبا وعناية</p>
+                    <div class="desc">حمامات بالبخار، تدليك، قص أظافر. منتجات طبيعية لعناية فاخرة.</div>
+                </div>
+                <div class="service-card">
+                    <!-- صورة رعاية بيطرية (طبيبة تفحص كلب) -->
+                    <img src="صور/طبيبه تفحص كلب.jpg" alt="طبيبة تفحص كلب">
+                    <p>🩺 رعاية بيطرية</p>
+                    <div class="desc">طبيب مقيم 24/7، فحوصات دورية وإسعافات أولية. ملف طبي لكل كلب.</div>
+                </div>
+            </div>
+
+            <!-- باقات الإقامة -->
+            <div class="packages">
+                <div class="package">
+                    <h3>إقامة كلاسيكية</h3>
+                    <ul>
+                        <li> غرفة خاصة 4 م²</li>
+                        <li> وجبتان متوازنتان</li>
+                        <li> ساعتان في الحديقة</li>
+                        <li> عناية أساسية (تمشيط)</li>
+                        <li> صورتان يومياً</li>
+                    </ul>
+                    <button class="buy-btn" onclick="alert('تم إضافة الباقة الكلاسيكية.')">احجز الآن</button>
+                </div>
+                <div class="package">
+                    <h3>إقامة مميزة</h3>
+                    <ul>
+                        <li> جناح VIP 8 م²</li>
+                        <li> ثلاث وجبات + سناك</li>
+                        <li> تدريب يومي (45 دقيقة)</li>
+                        <li> سبا كامل (مرة واحدة)</li>
+                        <li> كاميرا مباشرة 24/7</li>
+                    </ul>
+                    <button class="buy-btn" onclick="alert('الباقة المميزة.')">احجز الآن</button>
+                </div>
+                <div class="package">
+                    <h3>يوم ترفيهي</h3>
+                    <ul>
+                        <li> 8 ساعات نهارية</li>
+                        <li> لعب جماعي منظم</li>
+                        <li> غداء صحي + وجبة خفيفة</li>
+                        <li> استراحة في غرفة هادئة</li>
+                        <li> تنظيف بعد اللعب</li>
+                    </ul>
+                    <button class="buy-btn" onclick="alert('تم حجز يوم ترفيهي.')">احجز الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة معلومات عنا: صورة مؤسس مع كلبه -->
+        <div id="about" class="page">
+            <h2 class="page-title">من نحن؟ فندق كلاب</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>🇸🇾 <strong>Loving Homes</strong> Loving Homes هو فندق كلاب حديث يوفّر بيئة آمنة ومريحة مصممة
+                        خصيصًا لتمنح الكلاب شعور المنزل أثناء فترة الإقامة. يقدّم
+                        الفندق خدمات إقامة قصيرة وطويلة الأمد داخل غرف مجهزة بالكامل، بالإضافة إلى مساحات لعب داخلية
+                        وخارجية تحت إشراف فريق مختص
+                        في رعاية الحيوانات الأليفة لضمان أعلى مستويات الراحة والأمان.
+
+                        يحرص فريق Loving Homes على تقديم رعاية فردية لكل كلب من خلال المتابعة اليومية والاهتمام بالصحة
+                        والنشاط البدني، مع توفير
+                        تحديثات منتظمة لأصحاب الحيوانات تشمل الصور والفيديو للاطمئنان على حيواناتهم خلال فترة الإقامة.
+                        تعتمد خدمات الفندق على
+                        معايير عالية من النظافة والتنظيم لضمان تجربة مريحة وخالية من التوتر.
+
+                        يستقبل الفندق الكلاب من مختلف السلالات والأعمار، ويوفر برامج رعاية وأنشطة تناسب احتياجات كل كلب
+                        بشكل خاص، حيث يتم
+                        التعامل مع جميع الحيوانات الأليفة بعناية واهتمام وكأنها جزء من العائلة.</p>
+                </div>
+                <div class="about-image">
+                    <!-- صورة رجل مع كلبه (مؤسس الفندق) -->
+                    <img src="صور/كلب و صاحبه.jpg" alt="مؤسس الفندق مع كلبه">
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة معرض: كل صورة تعكس النص بدقة -->
+        <div id="gallery" class="page">
+            <h2 class="page-title">معرض فندق الكلاب</h2>
+            <div class="gallery-grid">
+                <!-- كلب يلعب في العشب -->
+                <div class="gallery-item"><img src="صور/كلب يلعب في حديقه عشب اخظر.jpg" alt="كلب يلعب في العشب">
+                    <p> كلب يلعب في الحديقة</p>
+                </div>
+                <!-- كلب يأكل -->
+                <div class="gallery-item"><img src="صور/كلب ياكل.jpg" alt="كلب يأكل">
+                    <p> وجبة في مطعم الفندق</p>
+                </div>
+                <!-- كلب يتدرب -->
+                <div class="gallery-item"><img src="صور/كلب يتدرب.jpg" alt="كلب يتدرب">
+                    <p> جلسة تدريب فردي</p>
+                </div>
+                <!-- كلب يستحم -->
+                <div class="gallery-item"><img src="صور/كلب يستحم.jpg" alt="كلب يستحم">
+                    <p> حمام سبا فاخر</p>
+                </div>
+                <!-- كلب نائم -->
+                <div class="gallery-item"><img src="صور/كلب نائم.jpg" alt="كلب نائم">
+                    <p> غرفة نوم هادئة</p>
+                </div>
+                <!-- كلاب تتعارف في العشب -->
+                <div class="gallery-item"><img src="صور/تعارف كلاب.jpg" alt="كلاب تتعارف في العشب">
+                    <p> اجتماع ومرح جماعي</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة اتصل بنا: صورة كلب ترحيب -->
+        <div id="contact" class="page">
+            <h2 class="page-title">تواصل مع فندق الكلاب</h2>
+            <div class="contact-section">
+                <div class="contact-info">
+                    <div class="contact-logo">
+                        <img src="صور/شعار.jpg" alt="شعار">
+                        Loving <small>Homes</small>
+                    </div>
+                    <h3>Reception 24/7</h3>
+                    <p> +963 987 654 321</p>
+                    <p> woof@lovinghomes.sy</p>
+                    <p> New York – Manhattan, USA
+
+                        Los Angeles – California, USA
+
+                        Miami – Florida, USA
+
+                        Chicago – Illinois, USA
+
+                        Houston – Texas, USA</p>
+                    <div class="social-icons">
+                        <span><i class="fab fa-facebook-f"></i></span>
+                        <span><i class="fab fa-instagram"></i></span>
+                        <span><i class="fab fa-whatsapp"></i></span>
+                        <span><i class="fab fa-facebook-messenger"></i></span>
+                    </div>
+                </div>
+                <div style="flex:1; min-width:240px; text-align:center;">
+                    <!-- صورة كلب ترحيب في العشب -->
+                    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                        alt="كلب ترحيب"
+                        style="max-width:260px; border-radius:50%; box-shadow:0 18px 28px rgba(0,0,0,0.25); border:4px solid #b87b4d;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align:center; padding: 45px 0 25px; border-top: 3px solid #ecdac6; margin-top: 40px;">
+        <div class="container" style="font-size:1.25rem;">🐾 Loving Homes · فندق الكلاب الأول في الرعاية والرفاهية ©
+            2026</div>
+    </footer>
+
+    <script>
+        (function () {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const logoHome = document.getElementById('logoHome');
+
+            function showPage(pageId) {
+                pages.forEach(p => p.classList.remove('active-page'));
+                const target = document.getElementById(pageId);
+                if (target) target.classList.add('active-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    if (page) showPage(page);
+                });
+            });
+
+            if (logoHome) {
+                logoHome.addEventListener('click', () => showPage('home'));
+            }
+
+            const nightBtn = document.getElementById('nightModeBtn');
+            nightBtn.addEventListener('click', () => {
+                document.body.classList.toggle('night-mode');
+                nightBtn.textContent = document.body.classList.contains('night-mode') ? '☀️ نهاري' : '🌙 ليلي';
+            });
+
+            showPage('home');
+        })();
+    </script>
+</body>
+
+</html>
